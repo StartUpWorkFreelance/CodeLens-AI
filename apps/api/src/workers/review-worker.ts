@@ -53,7 +53,7 @@ export async function processReview(job: ReviewRequest): Promise<void> {
     console.log(`  📏 Rule engine found ${ruleIssues.length} issues`);
 
     // 6. Run AI review
-    let aiIssues = [];
+    let aiIssues: any[] = [];
     try {
       aiIssues = await reviewFilesWithAI(files);
       console.log(`  🤖 AI found ${aiIssues.length} issues`);
@@ -69,14 +69,16 @@ export async function processReview(job: ReviewRequest): Promise<void> {
     const duration = Date.now() - startTime;
 
     // 8. Update review status and save issues
-    await updateReviewStatus(reviewId, {
-      status: 'completed',
-      issuesFound: allIssues.length,
-      reviewTimeMs: duration,
-    });
+    if (reviewId !== null) {
+      await updateReviewStatus(reviewId, {
+        status: 'completed',
+        issues_found: allIssues.length,
+        review_time_ms: duration,
+      });
 
-    if (allIssues.length > 0) {
-      await createIssues(allIssues.map(i => ({ ...i, reviewId })));
+      if (allIssues.length > 0) {
+        await createIssues(allIssues.map(i => ({ ...i, reviewId: reviewId as number })));
+      }
     }
 
     console.log(`✅ Review complete: ${allIssues.length} issues in ${duration}ms`);
