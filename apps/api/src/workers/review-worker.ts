@@ -72,8 +72,8 @@ export async function processReview(job: ReviewRequest): Promise<void> {
     if (reviewId !== null) {
       await updateReviewStatus(reviewId, {
         status: 'completed',
-        issues_found: allIssues.length,
-        review_time_ms: duration,
+        issuesFound: allIssues.length,
+        reviewTimeMs: duration,
       });
 
       if (allIssues.length > 0) {
