@@ -1,10 +1,10 @@
 import 'dotenv/config';
-import express from 'express';
+import express, { Application } from 'express';
 import crypto from 'crypto';
 import { ReviewRequest } from '@ai-pr-reviewer/shared';
 import { processReview } from './workers/review-worker';
 
-const app = express();
+const app: Application = express();
 const PORT = process.env.PORT || 3001;
 
 // ─── Queue (in-memory for MVP, swap to Upstash later) ─
