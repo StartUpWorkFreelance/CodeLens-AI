@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../../packages/shared" },
+    { "path": "../../packages/rule-engine" },
+    { "path": "../../packages/ai-reviewer" },
+    { "path": "../../packages/github-client" },
+    { "path": "../../packages/database" }
+  ]
+}
