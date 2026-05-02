@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { secretDetectionRule } from '../src/rules/secret-detection';
+import { secretDetectionRule } from '../rules/secret-detection';
 import { FileDiff } from '@ai-pr-reviewer/shared';
 
 describe('Secret Detection Rule', () => {
