@@ -1,3 +1,4 @@
+BEGIN;
 -- =====================================================
 -- AI PR Review Assistant — Database Schema
 -- Run this in Supabase SQL Editor
@@ -102,8 +103,10 @@ ALTER TABLE repositories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE issues ENABLE ROW LEVEL SECURITY;
 
--- Service role has full access (used by the API server)
-CREATE POLICY "Service role full access" ON installations FOR ALL USING (true);
-CREATE POLICY "Service role full access" ON repositories FOR ALL USING (true);
-CREATE POLICY "Service role full access" ON reviews FOR ALL USING (true);
-CREATE POLICY "Service role full access" ON issues FOR ALL USING (true);
+-- Only the CodeLens backend accesses these objects through the Data API.
+REVOKE ALL ON installations, repositories, reviews, issues, repo_stats FROM PUBLIC, anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON installations, repositories, reviews, issues TO service_role;
+GRANT SELECT ON repo_stats TO service_role;
+GRANT USAGE ON SEQUENCE installations_id_seq, repositories_id_seq, reviews_id_seq, issues_id_seq TO service_role;
+
+COMMIT;
